@@ -1,21 +1,21 @@
 # Homework 2 
 ## Task 1
 ### Result
-scenario_1
+#### scenario_1
   expected: goal_1
   observed: goal_1
   trajectory: ((0, 0), (1, 0), (2, 0), (3, 0), (3, 1), (4, 1), (4, 2), (4, 3))
   actions: ('right', 'right', 'right', 'up', 'right', 'up', 'up')
   total_reward: 3.00
   start_q_values: (np.float64(1.219), np.float64(2.265), np.float64(1.219), np.float64(2.265))
-scenario_2
+#### scenario_2
   expected: goal_2
   observed: goal_2
   trajectory: ((0, 0), (1, 0), (2, 0), (3, 0), (4, 0))
   actions: ('right', 'right', 'right', 'right')
   total_reward: -3.00
   start_q_values: (np.float64(-4.996), np.float64(-3.057), np.float64(-4.996), np.float64(-4.329))
-scenario_3
+##### scenario_3
   expected: timeout
   observed: timeout
   trajectory: ((0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0))
