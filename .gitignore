@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+Logdir/
+wandb/
+exp/
+snapshot.pt
