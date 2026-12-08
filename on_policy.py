@@ -132,8 +132,10 @@ class PPOAgent:
         for t in reversed(range(T)):
 
             ### YOUR CODE HERE ###
-
-
+            not_dones = 1.0 - dones[t].to(rewards.dtype)
+            delta = rewards[t] + discounts[t]*next_values[t]*not_dones - values[t]
+            gae = delta + discounts[t]*self.gae_lambda*gae*not_dones
+            advantages[t] = gae
             ### YOUR CODE HERE ###
 
         returns = advantages + values
@@ -193,7 +195,9 @@ class PPOAgent:
 
 
             ### YOUR CODE HERE ###
-            
+            values_all = self.critic(obs_all).squeeze(-1)
+            next_values_all = self.critic(next_obs_all).squeeze(-1)
+            advantages_all,returns_all = self.compute_gae(rew_all,values_all,next_values_all,disc_all,done_all)
                         
             ### YOUR CODE HERE ###
 
@@ -238,9 +242,11 @@ class PPOAgent:
                 # Clipped surrogate (PPO-Clip objective) 
 
                 ### YOUR CODE HERE ###
-
-                
-                
+                ratio = (new_log_prob - olp_ep).exp()
+                orig = ratio * adv_ep
+                clip = torch.clamp(ratio,1-self.clip_eps,1+self.clip_eps) * adv_ep
+                policy_loss = -torch.min(orig,clip).mean()
+                #### wonderful design!!!单向控制
                 
 
                 ### YOUR CODE HERE ###
@@ -256,7 +262,7 @@ class PPOAgent:
                 values_pred = self.critic(obs_ep).squeeze(-1)
                 value_loss = F.mse_loss(values_pred, ret_ep)
 
-                # Combined loss 
+                # Combined loss (interesting)
                 loss = (policy_loss
                         + self.value_coef  * value_loss
                         - self.entropy_coef * entropy
